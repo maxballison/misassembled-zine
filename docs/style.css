@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light;
+  --paper: #fafaf8;
+  --ink: #303030;
+  --muted: #60605e;
+  --blue: #1c52c5;
+  --rule: #c9c9c5;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-family: Univers, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus { position: absolute; left: 1rem; top: .5rem; z-index: 3; background: white; padding: .5rem; }
+.sheet { width: min(77rem, 90%); margin: clamp(1.75rem, 4vw, 3.75rem) auto 3rem; }
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.eyebrow { font: 500 .78rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .09em; }
+h1 { line-height: 0; margin: .4rem 0 -.35rem -.35rem; }
+.wordmark { width: clamp(20rem, 43vw, 37rem); height: auto; }
+.deadline { border-left: 1px solid var(--rule); padding: .1rem 0 .1rem 1.2rem; margin-bottom: .7rem; }
+.deadline span { display: block; }
+.deadline .eyebrow { color: var(--muted); }
+.date { font-size: clamp(1.35rem, 2.2vw, 1.8rem); letter-spacing: -.045em; margin-top: .25rem; }
+.spread { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2.5rem, 6.5vw, 6.3rem); align-items: start; margin-top: clamp(1.85rem, 3.1vw, 3.2rem); }
+.drawing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #c4c6c8;
+  background-color: #f2f3f1;
+  background-image: linear-gradient(to right, #535f6e0a 1px, transparent 1px), linear-gradient(to bottom, #535f6e0a 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: center;
+}
+.diagram { position: relative; width: min(100%, 34rem); aspect-ratio: 1.32; }
+.robot, .parts { position: absolute; height: auto; mix-blend-mode: multiply; }
+.robot { height: 90%; width: auto; top: 4.5%; left: 41%; }
+.parts { width: 17%; left: 12%; top: 15%; }
+.tag { position: absolute; color: var(--blue); font: 500 clamp(.75rem, 1.1vw, .9rem)/1.2 var(--mono); letter-spacing: -.04em; }
+.poetry { left: 73%; top: 20%; transform: rotate(4deg); }
+.art { left: 18%; top: 72%; transform: rotate(-5deg); }
+.photo { right: 4%; bottom: 12%; transform: rotate(-3deg); }
+.mark { position: absolute; width: 12px; height: 12px; }
+.mark::before, .mark::after { content: ""; position: absolute; background: #989da2; }
+.mark::before { width: 100%; height: 1px; top: 50%; }
+.mark::after { height: 100%; width: 1px; left: 50%; }
+.tl, .bl { left: .7rem; } .tr, .br { right: .7rem; }
+.tl, .tr { top: .7rem; } .bl, .br { bottom: .7rem; }
+.caption { padding-top: 1.2rem; }
+.caption h2 { font-size: clamp(1.55rem, 2.3vw, 2rem); font-weight: 500; letter-spacing: -.055em; line-height: 1.15; }
+.caption p { color: var(--muted); max-width: 47ch; font-size: 1.04rem; line-height: 1.5; margin-top: .6rem; text-wrap: pretty; }
+.submission > h2 { font-size: clamp(2rem, 3.1vw, 2.7rem); font-weight: 500; letter-spacing: -.065em; line-height: 1.07; margin: -.06em 0 1.8rem; }
+.submission { min-width: 0; }
+.submission-form { display: block; width: 100%; border: 0; }
+.form-link { margin: .8rem 0 0; font-size: .85rem; }
+.form-link a { color: var(--muted); text-underline-offset: .18em; }
+
+@media (max-width: 55rem) {
+  .sheet { width: 92%; }
+  .spread { column-gap: 2rem; }
+}
+@media (max-width: 42rem) {
+  .sheet { width: min(90%, 31rem); margin-top: 1.35rem; }
+  .masthead { display: block; }
+  .wordmark { width: min(100%, 26rem); }
+  h1 { margin: .25rem 0 .1rem -.22rem; }
+  .deadline { display: flex; gap: .65rem; align-items: baseline; border: 0; padding: 0; margin: 0; }
+  .date { font-size: 1rem; margin: 0; }
+  .eyebrow { font-size: .73rem; }
+  .spread { display: flex; flex-direction: column; gap: 1.6rem; margin-top: 1.15rem; }
+  .poster { display: grid; grid-template-columns: 35% 1fr; align-items: center; gap: 1.05rem; }
+  .drawing { display: block; background-size: 16px 16px; }
+  .diagram { height: 9rem; width: 100%; aspect-ratio: auto; }
+  .robot { left: 50%; transform: translateX(-50%); }
+  .mark, .tag, .parts { display: none; }
+  .caption { padding: 0; }
+  .caption h2 { font-size: 1.4rem; }
+  .caption p { font-size: 1rem; line-height: 1.4; margin-top: .45rem; }
+  .submission { width: 100%; border-top: 1px solid var(--rule); padding-top: 1.45rem; }
+  .submission > h2 { margin-bottom: 1.2rem; }
+}
