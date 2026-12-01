@@ -64,9 +64,7 @@ h1 { line-height: 0; margin: .4rem 0 -.35rem -.35rem; }
 .mark::after { height: 100%; width: 1px; left: 50%; }
 .tl, .bl { left: .7rem; } .tr, .br { right: .7rem; }
 .tl, .tr { top: .7rem; } .bl, .br { bottom: .7rem; }
-.caption { padding-top: 1.2rem; }
-.caption h2 { font-size: clamp(1.55rem, 2.3vw, 2rem); font-weight: 500; letter-spacing: -.055em; line-height: 1.15; }
-.caption p { color: var(--muted); max-width: 47ch; font-size: 1.04rem; line-height: 1.5; margin-top: .6rem; text-wrap: pretty; }
+.caption { margin-top: 1.2rem; color: var(--muted); max-width: 47ch; font-size: 1.04rem; line-height: 1.5; text-wrap: pretty; }
 .submission > h2 { font-size: clamp(2rem, 3.1vw, 2.7rem); font-weight: 500; letter-spacing: -.065em; line-height: 1.07; margin: -.06em 0 1.8rem; }
 .submission { min-width: 0; }
 .submission-form { display: block; width: 100%; border: 0; }
@@ -91,9 +89,7 @@ h1 { line-height: 0; margin: .4rem 0 -.35rem -.35rem; }
   .diagram { height: 9rem; width: 100%; aspect-ratio: auto; }
   .robot { left: 50%; transform: translateX(-50%); }
   .mark, .tag, .parts { display: none; }
-  .caption { padding: 0; }
-  .caption h2 { font-size: 1.4rem; }
-  .caption p { font-size: 1rem; line-height: 1.4; margin-top: .45rem; }
+  .caption { margin-top: 0; font-size: 1rem; line-height: 1.4; }
   .submission { width: 100%; border-top: 1px solid var(--rule); padding-top: 1.45rem; }
   .submission > h2 { margin-bottom: 1.2rem; }
 }
